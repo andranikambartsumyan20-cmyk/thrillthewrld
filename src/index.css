@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-bg: #050505;
+  --color-ink: #ffffff;
+  --color-accent: #D4FF00;
+  --color-muted: #888888;
+  --color-surface: #111111;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased selection:bg-accent selection:text-bg;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-wide;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1px var(--color-ink);
+    color: transparent;
+  }
+  .text-outline-accent {
+    -webkit-text-stroke: 1px var(--color-accent);
+    color: transparent;
+  }
+  .marquee-container {
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-content {
+    display: flex;
+    animation: marquee 15s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
